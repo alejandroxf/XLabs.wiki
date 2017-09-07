@@ -1,14 +1,16 @@
-# Project Title
-
-One Paragraph of project description goes here
-
 ## Summary
 
 Built to evolve, with the cutting edge web technology. Uses REST API to our backend, and it is fully integrated with our new Checkout API, that will be launch soon.
 We rely on strong and accepted technology in the Internet Industry.
 
+## Requirements
+This SDK requires Visual Studio 2013 for Universal Windows Apps, or Visual Studio 2017 with the Universal Windows Platform development workload. If you already have Visual Studio installed, you can run the installer again to add the UWP tools.
 
-## Getting Started
+## Manual Installation
+You can download the SDK for a manual installation. Then, to use the bindings, include the autoload.php file.
+
+    using FedExCrossBorder;
+
 
 These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
 
