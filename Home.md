@@ -30,8 +30,8 @@ What things you need to install the software and how to install them
     <add key="FCB_CLIENT_SECRET" value="YOUR_CLIENT_SECRET"/>
     <add key="FCB_PARTNER_KEY" value="YOUR_PARTNER_KEY"/>
 
-    <add key="API_URL" value="http://checkout.ecommerce.bongo1.com"/>
-    <add key="API_OAUTH_URL" value="https://secure.ecommerce.bongo1.com"/>
+    <add key="API_URL" value="https://checkout.crossborder.fedex.com"/>
+    <add key="API_OAUTH_URL" value="https://secure.crossborder.fedex.com"/>
     <add key="API_CURRENCY_URL" value="https://partnertools.crossborder.fedex.com"/>
     <add key="API_PURPLEPAY" value="https://purplepay.crossborder.fedex.com"/>
     <add key="API_TOOLZ" value="https://toolz.bongous.com"/>
