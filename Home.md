@@ -14,10 +14,10 @@ You can download the SDK for a manual installation. Then, to use the bindings, i
 [DONWLOAD .NET SDK](https://partnertools.crossborder.fedex.com/ppay_dashboard/download/fedexcrossborder-sdk-php.tar.gz?v0.1.23)
 
 
-
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
-
-### Prerequisites
+### Getting Started
+**1. Get Credentials**
+You must create your access credentials here Sample:
+Open your app.config and add your credentials.
 
 What things you need to install the software and how to install them
 
