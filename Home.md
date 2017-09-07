@@ -1,12 +1,13 @@
 ## Summary
-
 Built to evolve, with the cutting edge web technology. Uses REST API to our backend, and it is fully integrated with our new Checkout API, that will be launch soon.
 We rely on strong and accepted technology in the Internet Industry.
 
 ## Requirements
+
 This SDK requires Visual Studio 2013 for Universal Windows Apps, or Visual Studio 2017 with the Universal Windows Platform development workload. If you already have Visual Studio installed, you can run the installer again to add the UWP tools.
 
 ## Manual Installation
+
 You can download the SDK for a manual installation. Then, to use the bindings, include the autoload.php file.
 
     using FedExCrossBorder;
@@ -14,7 +15,7 @@ You can download the SDK for a manual installation. Then, to use the bindings, i
 [DONWLOAD .NET SDK](https://partnertools.crossborder.fedex.com/ppay_dashboard/download/fedexcrossborder-sdk-php.tar.gz?v0.1.23)
 
 
-### Getting Started
+## Getting Started
 **1. Get Credentials**
 
 You must create your access credentials here Sample:
@@ -38,6 +39,7 @@ What things you need to install the software and how to install them
   </appSettings>
 </configuration>
 ```
+
 Create a main file.
 
 ```
@@ -203,7 +205,7 @@ using System.Configuration;
 ```
 
 
-### Currency
+## Currency
 Fedex Cross Border API now includes a Currency function, to show the currency for each country. 
 
 Sample
@@ -237,21 +239,21 @@ Sample
         }
 ```
 
-### Examples
+## Examples
 
 Working examples of the instructions above can be found in the examples folder of the sdk.
 
 
-### SSL / TLS compatibility issues
+## SSL / TLS compatibility issues
 Fedex Cross Border API now requires that all connections use TLS 1.2. Some systems (most notably some older CentOS and RHEL versions) are capable of using TLS 1.2 but will use TLS 1.0 or 1.1 by default. In this case, you’d get an invalid_request_error with the following error message: “Fedex Cross Border no longer supports API requests made with TLS 1.0. Please initiate HTTPS connections with TLS 1.2 or later.”
 
 The recommended course of action is to upgrade your cURL and OpenSSL packages so that TLS 1.2 is used by default, but if that is not possible, you might be able to solve the issue by setting the CURLOPT_SSLVERSION option to either CURL_SSLVERSION_TLSv1 or CURL_SSLVERSION_TLSv1_2.
 
 
-### Development
+## Development
 
-### Tests
+## Tests
 
 
-### SSL / TLS configuration option
+## SSL / TLS configuration option
 See the “SSL / TLS compatibility issues” paragraph above for full context. If you want to ensure that your plugin can be used on all systems, you should add a configuration option to let your users choose between different values for CURLOPT_SSLVERSION: none (default), CURL_SSLVERSION_TLSv1 and CURL_SSLVERSION_TLSv1_2.
