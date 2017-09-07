@@ -15,7 +15,7 @@ You can download the SDK for a manual installation. Then, to use the bindings, i
 
 
 ### Getting Started
-**1. Get Credentials**
+#### **1. Get Credentials**
 
 You must create your access credentials here Sample:
 Open your app.config and add your credentials.
@@ -129,6 +129,21 @@ Sample code:
 
             webcontent.InnerHtml = widget;
 ```
+
+3. Add the Widget to HTML
+
+You can add the widget content and the widget container to your HTML structure. Sample:
+```
+		
+```
+
+
+4. Launch code
+Add fcb_web_app class to any HTML component to launch Widget. Sample launch code:
+
+```
+```
+
 
 ### Installing
 
