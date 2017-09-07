@@ -26,9 +26,9 @@ What things you need to install the software and how to install them
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <appSettings>
-    <add key="FCB_CLIENT_ID" value="purplepay"/>
-    <add key="FCB_CLIENT_SECRET" value="chadu7esUvapraheprAthehAqejEch3k"/>
-    <add key="FCB_PARTNER_KEY" value="7625511ed3383939386558db5e52c27b"/>
+    <add key="FCB_CLIENT_ID" value="YOUR_CLIENT_ID"/>
+    <add key="FCB_CLIENT_SECRET" value="YOUR_CLIENT_SECRET"/>
+    <add key="FCB_PARTNER_KEY" value="YOUR_PARTNER_KEY"/>
 
     <add key="API_URL" value="http://checkout.ecommerce.bongo1.com"/>
     <add key="API_OAUTH_URL" value="https://secure.ecommerce.bongo1.com"/>
