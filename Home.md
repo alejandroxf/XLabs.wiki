@@ -170,7 +170,7 @@ Add fcb_web_app class to any HTML component to launch Widget. Sample launch code
 ```
 
 
-### Geolocation
+## Geolocation
 Geolocation provides access to the location of the device. This allows Merchants to offer customized results based on the user's location.
 
 Sample
