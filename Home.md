@@ -16,6 +16,7 @@ You can download the SDK for a manual installation. Then, to use the bindings, i
 
 ### Getting Started
 **1. Get Credentials**
+
 You must create your access credentials here Sample:
 Open your app.config and add your credentials.
 
