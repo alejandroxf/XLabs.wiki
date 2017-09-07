@@ -62,6 +62,7 @@ using FedExCrossBorder.WebApp.Entity;
         }
 ```
 **2. Cart transfer**
+
 You must send us the contents of your cart matching the variables we use.
 You can view all FedEx Cross Border item variables and references here.
 
@@ -130,7 +131,7 @@ Sample code:
             webcontent.InnerHtml = widget;
 ```
 
-3. Add the Widget to HTML
+**3. Add the Widget to HTML**
 
 You can add the widget content and the widget container to your HTML structure. Sample:
 ```
@@ -153,7 +154,7 @@ You can add the widget content and the widget container to your HTML structure. 
 ```
 
 
-4. Launch code
+**4. Launch code**
 
 Add fcb_web_app class to any HTML component to launch Widget. Sample launch code:
 
