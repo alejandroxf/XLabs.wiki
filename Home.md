@@ -60,8 +60,76 @@ using FedExCrossBorder.WebApp.Entity;
             OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
             var access_token = oauthClient.clientCredentials();
         }
-
 ```
+**2. Cart transfer**
+You must send us the contents of your cart matching the variables we use.
+You can view all FedEx Cross Border item variables and references here.
+
+Sample code:
+```
+// Building a Client with access Token - Credentials are used only once, and the access Token is sent on each new request
+            Dictionary<String, Object> config = new Dictionary<String, Object>()
+            {
+                { "headers", new Dictionary<String, String>()
+                    {
+                        { "domain", ConfigurationManager.AppSettings["API_PURPLEPAY"] }
+                    } 
+                }
+            };
+
+            WebAppClient webAppClientWithCredentials = new WebAppClient(config);
+            webAppClientWithCredentials.AccessToken = access_token.Token;
+            webAppClientWithCredentials.PartnerKey = ConfigurationManager.AppSettings["FCB_PARTNER_KEY"];
+
+            //MERCHANT CONFIG
+            Merchant merchant = new Merchant
+            {
+                PartnerKey = ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+            };
+
+            //ORDER
+            Order order = new Order
+            {
+                OrderCurrency = "USD"
+            };
+
+            //PRODUCTS
+            Product product = new Product
+            {
+                Id = "FXB-demoWebapp-1",
+                Name = "Test product",
+                UnitPrice = 98.49f,
+                CountryOfOrigin = "CN",
+                Quantity = 2
+            };
+
+            //BILLING ADDRESS
+            Address billingAddress = new Address
+            {
+                Country = "CA"
+            };
+
+
+            //CUSTOMER INFO
+            Customer customer = new Customer
+            {
+                Billing = billingAddress
+            };
+
+            //CART CREATION
+            Cart car = new Cart
+            {
+                Merchant = merchant,
+                Order = order,
+                Customer = customer,
+                Products = new List<Product>() { product }
+            };
+
+            var widget = webAppClientWithCredentials.getWidget(car);
+
+            webcontent.InnerHtml = widget;
+```
+
 ### Installing
 
 A step by step series of examples that tell you have to get a development env running
