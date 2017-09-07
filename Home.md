@@ -15,7 +15,7 @@ You can download the SDK for a manual installation. Then, to use the bindings, i
 
 
 ### Getting Started
-#### **1. Get Credentials**
+**1. Get Credentials**
 
 You must create your access credentials here Sample:
 Open your app.config and add your credentials.
@@ -134,19 +134,72 @@ Sample code:
 
 You can add the widget content and the widget container to your HTML structure. Sample:
 ```
-		
+<head runat="server">
+    <title></title>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <div>
+    ...
+    <div id="widget-fastbox-app-container" >
+        <div id="webcontent" runat="server">
+        </div>
+    </div>
+    ...
+    </div>
+    </form>
+</body>
+</html>		
 ```
 
 
 4. Launch code
+
 Add fcb_web_app class to any HTML component to launch Widget. Sample launch code:
 
 ```
+<asp:Button 
+        ID="btnPSCheckout"
+        runat="server"
+        OnClick="btnPSCheckout_Click"
+        Text="Proceed to Secure Checkout"
+        Class="btn btn-success fcb_web_app"/>
 ```
 
 
-### Installing
+### Geolocation
+Geolocation provides access to the location of the device. This allows Merchants to offer customized results based on the user's location.
 
+Sample
+
+```
+using FedExCrossBorder.Auth;
+using FedExCrossBorder.Adapter;
+using FedExCrossBorder.Geolocation;
+using FedExCrossBorder.Geolocation.Entity;
+using System.Configuration;
+            
+    public void getCountry()
+        {
+            string ipAddress = "190.233.97.170"; //BUYER IP
+            
+            Credentials credentials = new Credentials(
+                 ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
+                 ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
+                 ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+                 );
+            
+            NetHttpAdapter netAdapter = new NetHttpAdapter();
+            OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
+            GeolocationClient geolocationClient = new GeolocationClient(credentials, netAdapter, ConfigurationManager.AppSettings["API_URL"]);
+            
+            FedExCrossBorder.Geolocation.Entity.Geolocation geo;
+
+            geo = geolocationClient.getCountry(ipAddress);
+
+            webcontent.InnerHtml = geo.CountryCode + "<br/>" + geo.CountryName +  "<br/>" + geo.CountryCurrency;
+        }
+```
 A step by step series of examples that tell you have to get a development env running
 
 Say what the step will be
