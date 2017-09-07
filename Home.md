@@ -200,73 +200,57 @@ using System.Configuration;
             webcontent.InnerHtml = geo.CountryCode + "<br/>" + geo.CountryName +  "<br/>" + geo.CountryCurrency;
         }
 ```
-A step by step series of examples that tell you have to get a development env running
 
-Say what the step will be
 
-```
-Give the example
-```
+### Currency
+Fedex Cross Border API now includes a Currency function, to show the currency for each country. 
 
-And repeat
+Sample
 
 ```
-until finished
+        public void GetExchangeRate()
+        {
+            Credentials credentials = new Credentials(
+                ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
+                ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
+                ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+                );
+            NetHttpAdapter netAdapter = new NetHttpAdapter();
+            OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
+
+            CurrencyClient currencyClient = new CurrencyClient(credentials, netAdapter, ConfigurationManager.AppSettings["API_CURRENCY_URL"]);
+            string response = currencyClient.getExchangeRate(ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]);
+
+            Dictionary<string, List<Dictionary<string, string>>> obj2 = JsonConvert.DeserializeObject<Dictionary<string, List<Dictionary<string, string>>>>(response);
+
+
+            String val = obj2["USD"][0]["code"];
+
+            foreach (Dictionary<string, string> curr in obj2["USD"])
+            {
+                if (curr["code"].Equals("EUR"))
+                {
+                    webcontent.InnerHtml = curr["code"] + " : " + curr["value"];
+                }
+            }
+        }
 ```
 
-End with an example of getting some data out of the system or using it for a little demo
+### Examples
 
-## Running the tests
+Working examples of the instructions above can be found in the examples folder of the sdk.
 
-Explain how to run the automated tests for this system
 
-### Break down into end to end tests
+### SSL / TLS compatibility issues
+Fedex Cross Border API now requires that all connections use TLS 1.2. Some systems (most notably some older CentOS and RHEL versions) are capable of using TLS 1.2 but will use TLS 1.0 or 1.1 by default. In this case, you’d get an invalid_request_error with the following error message: “Fedex Cross Border no longer supports API requests made with TLS 1.0. Please initiate HTTPS connections with TLS 1.2 or later.”
 
-Explain what these tests test and why
+The recommended course of action is to upgrade your cURL and OpenSSL packages so that TLS 1.2 is used by default, but if that is not possible, you might be able to solve the issue by setting the CURLOPT_SSLVERSION option to either CURL_SSLVERSION_TLSv1 or CURL_SSLVERSION_TLSv1_2.
 
-```
-Give an example
-```
 
-### And coding style tests
+### Development
 
-Explain what these tests test and why
+### Tests
 
-```
-Give an example
-```
 
-## Deployment
-
-Add additional notes about how to deploy this on a live system
-
-## Built With
-
-* [Dropwizard](http://www.dropwizard.io/1.0.2/docs/) - The web framework used
-* [Maven](https://maven.apache.org/) - Dependency Management
-* [ROME](https://rometools.github.io/rome/) - Used to generate RSS Feeds
-
-## Contributing
-
-Please read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) for details on our code of conduct, and the process for submitting pull requests to us.
-
-## Versioning
-
-We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/your/project/tags). 
-
-## Authors
-
-* **Billie Thompson** - *Initial work* - [PurpleBooth](https://github.com/PurpleBooth)
-
-See also the list of [contributors](https://github.com/your/project/contributors) who participated in this project.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details
-
-## Acknowledgments
-
-* Hat tip to anyone who's code was used
-* Inspiration
-* etc
-
+### SSL / TLS configuration option
+See the “SSL / TLS compatibility issues” paragraph above for full context. If you want to ensure that your plugin can be used on all systems, you should add a configuration option to let your users choose between different values for CURLOPT_SSLVERSION: none (default), CURL_SSLVERSION_TLSv1 and CURL_SSLVERSION_TLSv1_2.
