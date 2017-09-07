@@ -38,7 +38,30 @@ What things you need to install the software and how to install them
   </appSettings>
 </configuration>
 ```
+Create a main file.
 
+```
+using System.Configuration;
+using FedExCrossBorder.Adapter;
+using FedExCrossBorder.Auth;
+using FedExCrossBorder.WebApp;
+using FedExCrossBorder.WebApp.Entity;
+
+        protected void LoadConfiguration()
+        {
+            // Building an Oauth Client
+            Credentials credentials = new Credentials(
+                 ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
+                 ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
+                 ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+                 );
+
+            // Building an Oauth Client
+            OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
+            var access_token = oauthClient.clientCredentials();
+        }
+
+```
 ### Installing
 
 A step by step series of examples that tell you have to get a development env running
