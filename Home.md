@@ -2,7 +2,7 @@
 
 One Paragraph of project description goes here
 
-##Summary
+## Summary
 
 Built to evolve, with the cutting edge web technology. Uses REST API to our backend, and it is fully integrated with our new Checkout API, that will be launch soon.
 We rely on strong and accepted technology in the Internet Industry.
