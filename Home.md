@@ -10,8 +10,9 @@ This SDK requires Visual Studio 2013 for Universal Windows Apps, or Visual Studi
 
 You can download the SDK for a manual installation. Then, to use the bindings, include the autoload.php file.
 
-    using FedExCrossBorder;
-
+´´´csharp
+using FedExCrossBorder;
+´´´
 [DONWLOAD .NET SDK](https://partnertools.crossborder.fedex.com/ppay_dashboard/download/fedexcrossborder-sdk-php.tar.gz?v0.1.23)
 
 
@@ -23,7 +24,7 @@ Open your app.config and add your credentials.
 
 What things you need to install the software and how to install them
 
-```csharp
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <appSettings>
@@ -136,7 +137,7 @@ Sample code:
 **3. Add the Widget to HTML**
 
 You can add the widget content and the widget container to your HTML structure. Sample:
-```csharp
+```html
 <head runat="server">
     <title></title>
 </head>
