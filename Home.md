@@ -251,7 +251,20 @@ Fedex Cross Border API now requires that all connections use TLS 1.2. Some syste
 
 The recommended course of action is to upgrade your cURL and OpenSSL packages so that TLS 1.2 is used by default, but if that is not possible, you might be able to solve the issue by setting the CURLOPT_SSLVERSION option to either CURL_SSLVERSION_TLSv1 or CURL_SSLVERSION_TLSv1_2.
 
+## Handling errors
 
+```csharp
+// Bearer Token
+try
+{    
+    AccessToken access_token = this.oauthClient.clientCredentials();
+    bearer_token = access_token.Token;
+}
+    catch (FedExCrossBorder.Exception.HttpException e)
+    {
+         bearer_token = "";   
+    }
+```
 ## Development
 
 ## Tests
