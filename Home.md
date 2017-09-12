@@ -22,6 +22,7 @@ using FedExCrossBorder;
 You must create your access credentials here Sample:
 Open your `app.config` file and add your credentials.
 
+Example:
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
@@ -49,12 +50,12 @@ using FedExCrossBorder.WebApp.Entity;
 
 protected void LoadConfiguration()
 {
-     // Building an Oauth Client
-     Credentials credentials = new Credentials(
-     ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
-     ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
-     ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
-     );
+    // Building an Oauth Client
+    Credentials credentials = new Credentials(
+    ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
+    ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
+    ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+    );
 
     // Building an Oauth Client
     OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
@@ -66,7 +67,7 @@ protected void LoadConfiguration()
 You must send us the contents of your cart matching the variables we use.
 You can view all FedEx Cross Border item variables and references here.
 
-Sample code:
+Example:
 ```csharp
 // Building a Client with access Token - Credentials are used only once, and the access Token is sent on each new request
 Dictionary<String, Object> config = new Dictionary<String, Object>()
@@ -129,7 +130,9 @@ return View((object)widget);
 ```
 
 **3. Add the Widget to HTML**
-You can add the widget content and the widget container to your HTML structure. Sample:
+You can add the widget content and the widget container to your HTML structure. 
+
+Example:
 ```html
 @model string
 @{
@@ -146,7 +149,7 @@ You can add the widget content and the widget container to your HTML structure. 
 **4. Launch code**
 Add `fcb_web_app class` to any HTML component to launch Widget. 
 
-Sample launch code:
+Example:
 ```html
 <button type="button" class="btn btn-success fcb_web_app">
     Proceed to Secure Checkout
@@ -156,8 +159,7 @@ Sample launch code:
 ## Geolocation
 Geolocation provides access to the location of the device. This allows Merchants to offer customized results based on the user's location.
 
-Sample:
-
+Example:
 ```csharp
 using FedExCrossBorder.Auth;
 using FedExCrossBorder.Adapter;
@@ -189,8 +191,7 @@ public void getCountry(
 ## Currency
 Fedex Cross Border API now includes a Currency function, to show the currency for each country. 
 
-Sample:
-
+Example:
 ```csharp
 public void GetExchangeRate()
 {
@@ -219,14 +220,16 @@ public void GetExchangeRate()
 ```
 
 ## Examples
-
 Working examples of the instructions above can be found in the examples folder of the sdk.
+There are two examples:
+1) .Net 3.5 with WebForms (Examples)
+2) .Net 4.0 with ASP.NET MVC (Examples_MVC)
 
 
 ## SSL / TLS compatibility issues
 Fedex Cross Border API now requires that all connections use TLS 1.2. Some systems (most notably some older CentOS and RHEL versions) are capable of using TLS 1.2 but will use TLS 1.0 or 1.1 by default. In this case, you’d get an invalid_request_error with the following error message: “Fedex Cross Border no longer supports API requests made with TLS 1.0. Please initiate HTTPS connections with TLS 1.2 or later.”
 
-The recommended course of action is to upgrade your cURL and OpenSSL packages so that TLS 1.2 is used by default, but if that is not possible, you might be able to solve the issue by setting the CURLOPT_SSLVERSION option to either CURL_SSLVERSION_TLSv1 or CURL_SSLVERSION_TLSv1_2.
+The recommended is to configure your SecurityProtocolType according to your .NET version.
 
 ## Handling errors
 
@@ -246,6 +249,11 @@ try
 ## Development
 
 ## Tests
+Use Test Explorer to run unit tests from Visual Studio unit test projects
+
+1. Launch your .NET application.
+2. Choose Test on the Visual Studio menu, next Windows>Test Explorer
+3. To run all the tests in a solution, choose Run All or Select the individual tests that you want to run, open the context menu for a selected test and then choose Run Selected Tests.
 
 ## SSL / TLS configuration option
 See the “SSL / TLS compatibility issues” paragraph above for full context. If you want to ensure that your plugin can be used on all systems, you should add a configuration option to let your users choose between different values for CURLOPT_SSLVERSION: none (default), CURL_SSLVERSION_TLSv1 and CURL_SSLVERSION_TLSv1_2.
