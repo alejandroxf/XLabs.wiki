@@ -6,6 +6,15 @@ We rely on strong and accepted technology in the Internet Industry.
 ## Prerequisites
 .NET 3.5 or later
 
+##Assembly Dependency
+
+The FedexCrossBorder SDK .NET depend on Newtonsoft Json, which can be downloaded directly or referenced by your code project through Nuget.
+[Newtonsoft.Json] (http://www.nuget.org/packages/Newtonsoft.Json)
+
+If your project has Newtonsoft.Json and generate some conflits, try to update the package: Opened the Tools > NuGet Package Manager > Package Manager Console and ran:
+```
+Update-Package Newtonsoft.Json
+```
 ## Requirements
 This SDK requires Visual Studio 2013 for Universal Windows Apps, or Visual Studio 2017 with the Universal Windows Platform development workload. If you already have Visual Studio installed, you can run the installer again to add the UWP tools.
 
@@ -219,18 +228,6 @@ public void GetExchangeRate()
 }
 ```
 
-## Examples
-Working examples of the instructions above can be found in the examples folder of the sdk.
-There are two examples:
-1) .Net 3.5 with WebForms (Examples)
-2) .Net 4.0 with ASP.NET MVC (Examples_MVC)
-
-
-## SSL / TLS compatibility issues
-Fedex Cross Border API now requires that all connections use TLS 1.2. Some systems (most notably some older CentOS and RHEL versions) are capable of using TLS 1.2 but will use TLS 1.0 or 1.1 by default. In this case, you’d get an invalid_request_error with the following error message: “Fedex Cross Border no longer supports API requests made with TLS 1.0. Please initiate HTTPS connections with TLS 1.2 or later.”
-
-The recommended is to configure your SecurityProtocolType according to your .NET version.
-
 ## Handling errors
 
 FedexCrossBorder SDK uses conventional HTTP response failure of an API request
@@ -246,6 +243,19 @@ try
          //  
     }
 ```
+
+## Examples
+Working examples of the instructions above can be found in the examples folder of the sdk.
+There are two examples:
+1) .Net 3.5 with WebForms (Examples)
+2) .Net 4.0 with ASP.NET MVC (Examples_MVC)
+
+
+## SSL / TLS compatibility issues
+Fedex Cross Border API now requires that all connections use TLS 1.2. Some systems (most notably some older CentOS and RHEL versions) are capable of using TLS 1.2 but will use TLS 1.0 or 1.1 by default. In this case, you’d get an invalid_request_error with the following error message: “Fedex Cross Border no longer supports API requests made with TLS 1.0. Please initiate HTTPS connections with TLS 1.2 or later.”
+
+The recommended is to configure your SecurityProtocolType according to your .NET version.
+
 ## Development
 
 ## Tests
