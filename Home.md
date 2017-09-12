@@ -253,6 +253,8 @@ The recommended course of action is to upgrade your cURL and OpenSSL packages so
 
 ## Handling errors
 
+FedexCrossBorder SDK uses conventional HTTP response failure of an API request
+
 ```csharp
 // Bearer Token
 try
