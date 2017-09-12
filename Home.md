@@ -23,7 +23,7 @@ Open your app.config and add your credentials.
 
 What things you need to install the software and how to install them
 
-```
+```csharp
 <?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <appSettings>
@@ -69,7 +69,7 @@ You must send us the contents of your cart matching the variables we use.
 You can view all FedEx Cross Border item variables and references here.
 
 Sample code:
-```
+```csharp
 // Building a Client with access Token - Credentials are used only once, and the access Token is sent on each new request
             Dictionary<String, Object> config = new Dictionary<String, Object>()
             {
@@ -136,7 +136,7 @@ Sample code:
 **3. Add the Widget to HTML**
 
 You can add the widget content and the widget container to your HTML structure. Sample:
-```
+```csharp
 <head runat="server">
     <title></title>
 </head>
@@ -160,7 +160,7 @@ You can add the widget content and the widget container to your HTML structure. 
 
 Add fcb_web_app class to any HTML component to launch Widget. Sample launch code:
 
-```
+```csharp
 <asp:Button 
         ID="btnPSCheckout"
         runat="server"
@@ -175,7 +175,7 @@ Geolocation provides access to the location of the device. This allows Merchants
 
 Sample
 
-```
+```csharp
 using FedExCrossBorder.Auth;
 using FedExCrossBorder.Adapter;
 using FedExCrossBorder.Geolocation;
@@ -210,7 +210,7 @@ Fedex Cross Border API now includes a Currency function, to show the currency fo
 
 Sample
 
-```
+```csharp
         public void GetExchangeRate()
         {
             Credentials credentials = new Credentials(
