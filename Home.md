@@ -1,3 +1,4 @@
+# Fedex Cross Border .NET SDK
 ## Summary
 Built to evolve, with the cutting edge web technology. Uses REST API to our backend, and it is fully integrated with our new Checkout API, that will be launch soon.
 We rely on strong and accepted technology in the Internet Industry.
@@ -6,25 +7,20 @@ We rely on strong and accepted technology in the Internet Industry.
 .NET 3.5 or later
 
 ## Requirements
-
 This SDK requires Visual Studio 2013 for Universal Windows Apps, or Visual Studio 2017 with the Universal Windows Platform development workload. If you already have Visual Studio installed, you can run the installer again to add the UWP tools.
 
 ## Manual Installation
-You can download the SDK for a manual installation. Then, to use the bindings, include the autoload.php file.
+You can download the SDK for a manual installation. Then, to use the libaries include in your project:
 
 ```csharp
 using FedExCrossBorder;
 ```
 [DONWLOAD .NET SDK](https://partnertools.crossborder.fedex.com/ppay_dashboard/download/fedexcrossborder-sdk-php.tar.gz?v0.1.23)
 
-
 ## Getting Started
 **1. Get Credentials**
-
 You must create your access credentials here Sample:
-Open your app.config and add your credentials.
-
-What things you need to install the software and how to install them
+Open your `app.config` file and add your credentials.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
@@ -43,10 +39,9 @@ What things you need to install the software and how to install them
 </configuration>
 ```
 
-Create a main file.
+Create a file and use the namespace `FedExCrossBorder`.
 
 ```csharp
-using System.Configuration;
 using FedExCrossBorder.Adapter;
 using FedExCrossBorder.Auth;
 using FedExCrossBorder.WebApp;
@@ -61,13 +56,13 @@ protected void LoadConfiguration()
      ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
      );
 
-            // Building an Oauth Client
-            OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
-            var access_token = oauthClient.clientCredentials();
+    // Building an Oauth Client
+    OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
+    var access_token = oauthClient.clientCredentials();
 }
 ```
-**2. Cart transfer**
 
+**2. Cart transfer**
 You must send us the contents of your cart matching the variables we use.
 You can view all FedEx Cross Border item variables and references here.
 
@@ -76,13 +71,12 @@ Sample code:
 // Building a Client with access Token - Credentials are used only once, and the access Token is sent on each new request
 Dictionary<String, Object> config = new Dictionary<String, Object>()
 {
-      { "headers", new Dictionary<String, String>()
-            {
-                  { "domain", ConfigurationManager.AppSettings["API_PURPLEPAY"] }
-            } 
-      }
+    { "headers", new Dictionary<String, String>()
+        {
+            { "domain", ConfigurationManager.AppSettings["API_PURPLEPAY"] }
+        } 
+    }
 };
-
 WebAppClient webAppClientWithCredentials = new WebAppClient(config);
 webAppClientWithCredentials.AccessToken = access_token.Token;
 webAppClientWithCredentials.PartnerKey = ConfigurationManager.AppSettings["FCB_PARTNER_KEY"];
@@ -90,91 +84,79 @@ webAppClientWithCredentials.PartnerKey = ConfigurationManager.AppSettings["FCB_P
 //MERCHANT CONFIG
 Merchant merchant = new Merchant
 {
-       PartnerKey = ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+    PartnerKey = ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
 };
 
 //ORDER
 Order order = new Order
 {
-        OrderCurrency = "USD"
+    OrderCurrency = "USD"
 };
 
 //PRODUCTS
 Product product = new Product
 {
-       Id = "FXB-demoWebapp-1",
-       Name = "Test product"
-       UnitPrice = 98.49f,
-       CountryOfOrigin = "CN",
-       Quantity = 2
+    Id = "FXB-demoWebapp-1",
+    Name = "Test product"
+    UnitPrice = 98.49f,
+    CountryOfOrigin = "CN",
+    Quantity = 2
 };
 
 //BILLING ADDRESS
 Address billingAddress = new Address
 {
-       Country = "CA"
+    Country = "CA"
 };
 
 //CUSTOMER INFO
 Customer customer = new Customer
 {
-       Billing = billingAddress
+    Billing = billingAddress
 };
 
 //CART CREATION
 Cart car = new Cart
 {
-       Merchant = merchant,
-       Order = order,
-       Customer = customer,
-       Products = new List<Product>() { product }
+    Merchant = merchant,
+    Order = order,
+    Customer = customer,
+    Products = new List<Product>() { product }
 };
 
 var widget = webAppClientWithCredentials.getWidget(car);
-webcontent.InnerHtml = widget;
+return View((object)widget);
 ```
 
 **3. Add the Widget to HTML**
-
 You can add the widget content and the widget container to your HTML structure. Sample:
 ```html
-<head runat="server">
-    <title></title>
-</head>
-<body>
-    <form id="form1" runat="server">
-    <div>
-    ...
-    <div id="widget-fastbox-app-container" >
-        <div id="webcontent" runat="server">
-        </div>
-    </div>
-    ...
-    </div>
-    </form>
-</body>
-</html>		
+@model string
+@{
+    ViewBag.Title = "WebAppMerchantDirect";
+}
+<!-- START FedEx® Cross Border Widget -->
+<div id="widget-fastbox-app-container">
+    @Html.Raw(Model)
+</div>
+<!-- END FedEx® Cross Border Widget -->
 ```
 
 
 **4. Launch code**
+Add `fcb_web_app class` to any HTML component to launch Widget. 
 
-Add fcb_web_app class to any HTML component to launch Widget. Sample launch code:
-
-```csharp
-<asp:Button 
-        ID="btnPSCheckout"
-        runat="server"
-        OnClick="btnPSCheckout_Click"
-        Text="Proceed to Secure Checkout"
-        Class="btn btn-success fcb_web_app"/>
+Sample launch code:
+```html
+<button type="button" class="btn btn-success fcb_web_app">
+    Proceed to Secure Checkout
+</button>
 ```
-
 
 ## Geolocation
 Geolocation provides access to the location of the device. This allows Merchants to offer customized results based on the user's location.
 
-Sample
+Sample:
 
 ```csharp
 using FedExCrossBorder.Auth;
@@ -185,24 +167,21 @@ using System.Configuration;
             
 public void getCountry(
 {
-     string ipAddress = "190.233.97.170"; //BUYER IP
+    string ipAddress = "190.233.97.170"; //BUYER IP
             
-     Credentials credentials = new Credentials(
-          ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
-          ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
-          ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
-          );
+    Credentials credentials = new Credentials(
+        ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
+        ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
+        ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+        );
             
-     NetHttpAdapter netAdapter = new NetHttpAdapter();
-     OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
-     GeolocationClient geolocationClient = 
-        new GeolocationClient(credentials, netAdapter, ConfigurationManager.AppSettings["API_URL"]);
+    NetHttpAdapter netAdapter = new NetHttpAdapter();
+    OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
+    GeolocationClient geolocationClient = new GeolocationClient(credentials, netAdapter, ConfigurationManager.AppSettings["API_URL"]);
             
-     FedExCrossBorder.Geolocation.Entity.Geolocation geo;
-
-     geo = geolocationClient.getCountry(ipAddress);
-
-     webcontent.InnerHtml = geo.CountryCode + "<br/>" + geo.CountryName +  "<br/>" + geo.CountryCurrency;
+    FedExCrossBorder.Geolocation.Entity.Geolocation geo;
+    geo = geolocationClient.getCountry(ipAddress);
+    return View((object)content);
 }
 ```
 
@@ -210,35 +189,33 @@ public void getCountry(
 ## Currency
 Fedex Cross Border API now includes a Currency function, to show the currency for each country. 
 
-Sample
+Sample:
 
 ```csharp
-        public void GetExchangeRate()
+public void GetExchangeRate()
+{
+    Credentials credentials = new Credentials(
+        ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
+        ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
+        ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+        );
+    NetHttpAdapter netAdapter = new NetHttpAdapter();
+    OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
+
+    CurrencyClient currencyClient = new CurrencyClient(credentials, netAdapter, ConfigurationManager.AppSettings["API_CURRENCY_URL"]);
+    string response = currencyClient.getExchangeRate(ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]);
+
+    Dictionary<string, List<Dictionary<string, string>>> obj2 = JsonConvert.DeserializeObject<Dictionary<string, List<Dictionary<string, string>>>>(response);
+
+    String val = obj2["USD"][0]["code"];
+    foreach (Dictionary<string, string> curr in obj2["USD"])
+    {
+        if (curr["code"].Equals("EUR"))
         {
-            Credentials credentials = new Credentials(
-                ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
-                ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
-                ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
-                );
-            NetHttpAdapter netAdapter = new NetHttpAdapter();
-            OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
-
-            CurrencyClient currencyClient = new CurrencyClient(credentials, netAdapter, ConfigurationManager.AppSettings["API_CURRENCY_URL"]);
-            string response = currencyClient.getExchangeRate(ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]);
-
-            Dictionary<string, List<Dictionary<string, string>>> obj2 = JsonConvert.DeserializeObject<Dictionary<string, List<Dictionary<string, string>>>>(response);
-
-
-            String val = obj2["USD"][0]["code"];
-
-            foreach (Dictionary<string, string> curr in obj2["USD"])
-            {
-                if (curr["code"].Equals("EUR"))
-                {
-                    webcontent.InnerHtml = curr["code"] + " : " + curr["value"];
-                }
-            }
+            webcontent.InnerHtml = curr["code"] + " : " + curr["value"];
         }
+    }
+}
 ```
 
 ## Examples
@@ -269,7 +246,6 @@ try
 ## Development
 
 ## Tests
-
 
 ## SSL / TLS configuration option
 See the “SSL / TLS compatibility issues” paragraph above for full context. If you want to ensure that your plugin can be used on all systems, you should add a configuration option to let your users choose between different values for CURLOPT_SSLVERSION: none (default), CURL_SSLVERSION_TLSv1 and CURL_SSLVERSION_TLSv1_2.
