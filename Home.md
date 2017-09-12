@@ -256,15 +256,14 @@ The recommended course of action is to upgrade your cURL and OpenSSL packages so
 FedexCrossBorder SDK uses conventional HTTP response failure of an API request
 
 ```csharp
-// Bearer Token
 try
 {    
-    AccessToken access_token = this.oauthClient.clientCredentials();
-    bearer_token = access_token.Token;
+    ...
 }
+    // Use FedExCrossBorder's library to make request
     catch (FedExCrossBorder.Exception.HttpException e)
     {
-         bearer_token = "";   
+         //  
     }
 ```
 ## Development
