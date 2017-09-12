@@ -10,7 +10,6 @@ We rely on strong and accepted technology in the Internet Industry.
 This SDK requires Visual Studio 2013 for Universal Windows Apps, or Visual Studio 2017 with the Universal Windows Platform development workload. If you already have Visual Studio installed, you can run the installer again to add the UWP tools.
 
 ## Manual Installation
-
 You can download the SDK for a manual installation. Then, to use the bindings, include the autoload.php file.
 
 ```csharp
@@ -53,19 +52,19 @@ using FedExCrossBorder.Auth;
 using FedExCrossBorder.WebApp;
 using FedExCrossBorder.WebApp.Entity;
 
-        protected void LoadConfiguration()
-        {
-            // Building an Oauth Client
-            Credentials credentials = new Credentials(
-                 ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
-                 ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
-                 ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
-                 );
+protected void LoadConfiguration()
+{
+     // Building an Oauth Client
+     Credentials credentials = new Credentials(
+     ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
+     ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
+     ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+     );
 
             // Building an Oauth Client
             OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
             var access_token = oauthClient.clientCredentials();
-        }
+}
 ```
 **2. Cart transfer**
 
@@ -75,66 +74,64 @@ You can view all FedEx Cross Border item variables and references here.
 Sample code:
 ```csharp
 // Building a Client with access Token - Credentials are used only once, and the access Token is sent on each new request
-            Dictionary<String, Object> config = new Dictionary<String, Object>()
+Dictionary<String, Object> config = new Dictionary<String, Object>()
+{
+      { "headers", new Dictionary<String, String>()
             {
-                { "headers", new Dictionary<String, String>()
-                    {
-                        { "domain", ConfigurationManager.AppSettings["API_PURPLEPAY"] }
-                    } 
-                }
-            };
+                  { "domain", ConfigurationManager.AppSettings["API_PURPLEPAY"] }
+            } 
+      }
+};
 
-            WebAppClient webAppClientWithCredentials = new WebAppClient(config);
-            webAppClientWithCredentials.AccessToken = access_token.Token;
-            webAppClientWithCredentials.PartnerKey = ConfigurationManager.AppSettings["FCB_PARTNER_KEY"];
+WebAppClient webAppClientWithCredentials = new WebAppClient(config);
+webAppClientWithCredentials.AccessToken = access_token.Token;
+webAppClientWithCredentials.PartnerKey = ConfigurationManager.AppSettings["FCB_PARTNER_KEY"];
 
-            //MERCHANT CONFIG
-            Merchant merchant = new Merchant
-            {
-                PartnerKey = ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
-            };
+//MERCHANT CONFIG
+Merchant merchant = new Merchant
+{
+       PartnerKey = ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+};
 
-            //ORDER
-            Order order = new Order
-            {
-                OrderCurrency = "USD"
-            };
+//ORDER
+Order order = new Order
+{
+        OrderCurrency = "USD"
+};
 
-            //PRODUCTS
-            Product product = new Product
-            {
-                Id = "FXB-demoWebapp-1",
-                Name = "Test product",
-                UnitPrice = 98.49f,
-                CountryOfOrigin = "CN",
-                Quantity = 2
-            };
+//PRODUCTS
+Product product = new Product
+{
+       Id = "FXB-demoWebapp-1",
+       Name = "Test product"
+       UnitPrice = 98.49f,
+       CountryOfOrigin = "CN",
+       Quantity = 2
+};
 
-            //BILLING ADDRESS
-            Address billingAddress = new Address
-            {
-                Country = "CA"
-            };
+//BILLING ADDRESS
+Address billingAddress = new Address
+{
+       Country = "CA"
+};
 
+//CUSTOMER INFO
+Customer customer = new Customer
+{
+       Billing = billingAddress
+};
 
-            //CUSTOMER INFO
-            Customer customer = new Customer
-            {
-                Billing = billingAddress
-            };
+//CART CREATION
+Cart car = new Cart
+{
+       Merchant = merchant,
+       Order = order,
+       Customer = customer,
+       Products = new List<Product>() { product }
+};
 
-            //CART CREATION
-            Cart car = new Cart
-            {
-                Merchant = merchant,
-                Order = order,
-                Customer = customer,
-                Products = new List<Product>() { product }
-            };
-
-            var widget = webAppClientWithCredentials.getWidget(car);
-
-            webcontent.InnerHtml = widget;
+var widget = webAppClientWithCredentials.getWidget(car);
+webcontent.InnerHtml = widget;
 ```
 
 **3. Add the Widget to HTML**
@@ -186,26 +183,27 @@ using FedExCrossBorder.Geolocation;
 using FedExCrossBorder.Geolocation.Entity;
 using System.Configuration;
             
-    public void getCountry()
-        {
-            string ipAddress = "190.233.97.170"; //BUYER IP
+public void getCountry(
+{
+     string ipAddress = "190.233.97.170"; //BUYER IP
             
-            Credentials credentials = new Credentials(
-                 ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
-                 ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
-                 ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
-                 );
+     Credentials credentials = new Credentials(
+          ConfigurationManager.AppSettings["FCB_CLIENT_ID"],
+          ConfigurationManager.AppSettings["FCB_CLIENT_SECRET"],
+          ConfigurationManager.AppSettings["FCB_PARTNER_KEY"]
+          );
             
-            NetHttpAdapter netAdapter = new NetHttpAdapter();
-            OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
-            GeolocationClient geolocationClient = new GeolocationClient(credentials, netAdapter, ConfigurationManager.AppSettings["API_URL"]);
+     NetHttpAdapter netAdapter = new NetHttpAdapter();
+     OAuthClient oauthClient = new OAuthClient(credentials, ConfigurationManager.AppSettings["API_OAUTH_URL"]);
+     GeolocationClient geolocationClient = 
+        new GeolocationClient(credentials, netAdapter, ConfigurationManager.AppSettings["API_URL"]);
             
-            FedExCrossBorder.Geolocation.Entity.Geolocation geo;
+     FedExCrossBorder.Geolocation.Entity.Geolocation geo;
 
-            geo = geolocationClient.getCountry(ipAddress);
+     geo = geolocationClient.getCountry(ipAddress);
 
-            webcontent.InnerHtml = geo.CountryCode + "<br/>" + geo.CountryName +  "<br/>" + geo.CountryCurrency;
-        }
+     webcontent.InnerHtml = geo.CountryCode + "<br/>" + geo.CountryName +  "<br/>" + geo.CountryCurrency;
+}
 ```
 
 
