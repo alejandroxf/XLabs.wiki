@@ -9,7 +9,7 @@ We rely on strong and accepted technology in the Internet Industry.
 ## Assembly Dependency
 
 The FedexCrossBorder SDK .NET depend on Newtonsoft Json, which can be downloaded directly or referenced by your code project through Nuget.
-[Newtonsoft.Json] (http://www.nuget.org/packages/Newtonsoft.Json)
+[Newtonsoft.Json](http://www.nuget.org/packages/Newtonsoft.Json)
 
 If your project has Newtonsoft.Json and generate some conflits, try to update the package: Opened the Tools > NuGet Package Manager > Package Manager Console and ran:
 ```
@@ -266,4 +266,5 @@ Use Test Explorer to run unit tests from Visual Studio unit test projects
 3. To run all the tests in a solution, choose Run All or Select the individual tests that you want to run, open the context menu for a selected test and then choose Run Selected Tests.
 
 ## SSL / TLS configuration option
-See the “SSL / TLS compatibility issues” paragraph above for full context. If you want to ensure that your plugin can be used on all systems, you should add a configuration option to let your users choose between different values for CURLOPT_SSLVERSION: none (default), CURL_SSLVERSION_TLSv1 and CURL_SSLVERSION_TLSv1_2.
+See the “SSL / TLS compatibility issues” paragraph above for full context. 
+The recommended is to configure your SecurityProtocolType according to your .NET version.
